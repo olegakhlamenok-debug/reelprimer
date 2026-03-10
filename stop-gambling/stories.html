@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real recovery stories from people who overcame problem gambling. Anonymous, honest, and full of hope.">
+  <title>Recovery Stories — Stop Gambling | ReelPrimer</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="widget.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .sg-stories-page { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+    .sg-stories-intro {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 36px;
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+    /* Story card */
+    .sg-story {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .sg-story:hover { border-color: rgba(192,57,43,0.25); }
+    .sg-story__header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sg-story__avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .sg-story__meta { flex: 1; }
+    .sg-story__name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-text-bright);
+      font-size: 1rem;
+    }
+    .sg-story__teaser {
+      font-size: 0.88rem;
+      color: var(--color-text-secondary);
+      margin-top: 3px;
+      font-style: italic;
+    }
+    .sg-story__tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .sg-story__tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(79,125,249,0.1);
+      border: 1px solid rgba(79,125,249,0.2);
+      color: var(--color-primary);
+    }
+    .sg-story__toggle {
+      font-size: 20px;
+      color: var(--color-text-muted);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .sg-story.expanded .sg-story__toggle { transform: rotate(180deg); }
+    .sg-story__body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 24px;
+    }
+    .sg-story.expanded .sg-story__body {
+      max-height: 1200px;
+      padding: 0 24px 24px;
+    }
+    .sg-story__divider {
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: 20px;
+    }
+    .sg-story__text {
+      font-size: 0.93rem;
+      color: var(--color-text-secondary);
+      line-height: 1.8;
+    }
+    .sg-story__text p { margin-bottom: 14px; }
+    .sg-story__text .highlight { color: var(--color-text-bright); }
+    .sg-story__text .milestone {
+      display: inline-block;
+      background: rgba(192,57,43,0.1);
+      border-left: 3px solid #e05245;
+      padding: 10px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 10px 0;
+      font-style: italic;
+      color: var(--color-text);
+    }
+    /* Share block */
+    .sg-share-block {
+      background: rgba(192,57,43,0.06);
+      border: 1px solid rgba(192,57,43,0.2);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .sg-share-block h2 { font-family: var(--font-heading); font-weight: 700; color: var(--color-text-bright); margin-bottom: 10px; }
+    .sg-share-block p { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+    .sg-share-block a { color: #e05245; font-weight: 700; }
+    /* Need help block */
+    .sg-need-help {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .sg-need-help p { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 14px; }
+    .sg-need-help__number { font-size: 1.6rem; font-weight: 800; color: #e05245; font-family: var(--font-heading); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a>
+      <form class="header-search" role="search" action="../library/" method="get">
+        <input type="search" name="q" class="search-input" placeholder="Search..." aria-label="Search site">
+      </form>
+      <nav class="nav" id="main-nav">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../start-here/">Start Here</a></li>
+          <li><a href="../learning-paths/">Learning Paths</a></li>
+          <li><a href="../library/">Library</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" style="color:#e05245;font-weight:700;font-size:0.85rem;margin-right:8px;">🛑 Help</a>
+        <a href="../login.html" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="../register.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="breadcrumbs">
+          <a href="../">Home</a><span class="sep">/</span>
+          <a href="index.html">Stop Gambling</a><span class="sep">/</span>
+          <span>Recovery Stories</span>
+        </div>
+        <h1>Recovery Stories</h1>
+        <p class="page-hero-desc">Real People, Real Hope</p>
+      </div>
+    </section>
+
+    <div class="sg-stories-page">
+      <div class="sg-stories-intro">
+        These anonymous stories are shared with permission. Names and identifying details have been changed to protect privacy. Recovery is possible — millions of people have walked this road and come out the other side. If any of these stories resonate with you, please reach out for support.
+      </div>
+
+      <!-- Story 1: James, 34, Sports Betting -->
+      <div class="sg-story" id="story1">
+        <div class="sg-story__header" onclick="toggleStory('story1')">
+          <div class="sg-story__avatar" style="background:linear-gradient(135deg,#c0392b,#e74c3c);">J</div>
+          <div class="sg-story__meta">
+            <div class="sg-story__name">James, 34</div>
+            <div class="sg-story__teaser">"I told myself it was just a hobby. Until I lost everything."</div>
+            <div class="sg-story__tags">
+              <span class="sg-story__tag">Sports Betting</span>
+              <span class="sg-story__tag">Financial Impact</span>
+              <span class="sg-story__tag">18 months in recovery</span>
+            </div>
+          </div>
+          <span class="sg-story__toggle">▾</span>
+        </div>
+        <div class="sg-story__body">
+          <div class="sg-story__divider"></div>
+          <div class="sg-story__text">
+            <p>I started placing small bets on football in my late twenties. A fiver here, a tenner there. My mates did it too, so it felt completely normal. I was good at it — or so I thought.</p>
+            <p>By 31, I had a system. I was spending hours analyzing stats, following tipsters online, building my own spreadsheets. I genuinely believed I could beat the bookies long-term. <span class="highlight">I told myself it wasn't gambling, it was skill.</span></p>
+            <p>The bets got bigger to "recover" from bad weeks. I opened accounts with six different bookmakers. I started using credit cards. The worst part was the secrecy — I became a brilliant liar. My partner thought I was saving up for a holiday. I'd emptied our joint savings account twice.</p>
+            <div class="milestone">"The moment I realized something was deeply wrong was when I borrowed £400 from my mum and lost it in 20 minutes on a live betting app."</div>
+            <p>I sat in my car outside her house and just cried. I had lost over £40,000 in three years. I didn't know how to tell anyone.</p>
+            <p>I called the NCPG helpline that evening. The person on the phone didn't judge me once. They helped me find a local Gamblers Anonymous group. I also signed up for GAMSTOP and blocked my credit cards for gambling.</p>
+            <p><span class="highlight">Today I'm 18 months without a bet.</span> My partner and I are rebuilding. I still go to GA meetings — not because I'm weak, but because they remind me who I want to be. Recovery is the best thing I've ever done.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story 2: Sarah, 27, Online Slots -->
+      <div class="sg-story" id="story2">
+        <div class="sg-story__header" onclick="toggleStory('story2')">
+          <div class="sg-story__avatar" style="background:linear-gradient(135deg,#8e44ad,#a855f7);">S</div>
+          <div class="sg-story__meta">
+            <div class="sg-story__name">Sarah, 27</div>
+            <div class="sg-story__teaser">"Lockdown gave me a screen and too much time. The rest happened fast."</div>
+            <div class="sg-story__tags">
+              <span class="sg-story__tag">Online Slots</span>
+              <span class="sg-story__tag">Social Isolation</span>
+              <span class="sg-story__tag">2 years clean</span>
+            </div>
+          </div>
+          <span class="sg-story__toggle">▾</span>
+        </div>
+        <div class="sg-story__body">
+          <div class="sg-story__divider"></div>
+          <div class="sg-story__text">
+            <p>It started in April 2020. I was working from home, alone, anxious. A targeted ad for an online casino popped up with a "no deposit bonus." I thought — why not? It's free money.</p>
+            <p>I didn't win anything meaningful. But I chased it. There was something about the slot animations, the near-misses, the sound effects that made me feel something when everything else felt numb. <span class="highlight">It became my coping mechanism before I even realized it.</span></p>
+            <p>Within four months I was depositing £200–300 a week. I maxed out one credit card, then opened another. I stopped answering texts from friends because I was always "busy." I wasn't busy. I was sitting in the dark staring at a screen.</p>
+            <div class="milestone">"I remember depositing my rent money on a Friday night and promising myself I'd win it back before Monday. I didn't."</div>
+            <p>My flatmate noticed I wasn't eating properly and confronted me. I broke down and told her everything. She helped me contact GamCare and find a counsellor.</p>
+            <p>The thing that actually stopped me playing was <strong>GAMSTOP</strong>. I registered for a 5-year exclusion. Suddenly the temptation was just... gone. I couldn't access any licensed UK casino. It sounds simple but removing the access removed the impulse.</p>
+            <p><span class="highlight">I'm two years clean now.</span> I still go to therapy. I've talked openly with my family about it, which was terrifying but freeing. If you're in a similar place — please, the shame isn't yours to carry alone.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story 3: Michael, 43, Poker -->
+      <div class="sg-story" id="story3">
+        <div class="sg-story__header" onclick="toggleStory('story3')">
+          <div class="sg-story__avatar" style="background:linear-gradient(135deg,#2980b9,#3b82f6);">M</div>
+          <div class="sg-story__meta">
+            <div class="sg-story__name">Michael, 43</div>
+            <div class="sg-story__teaser">"I was a winning player. Then I wasn't. Then I couldn't stop."</div>
+            <div class="sg-story__tags">
+              <span class="sg-story__tag">Poker</span>
+              <span class="sg-story__tag">Denial Phase</span>
+              <span class="sg-story__tag">4 years in recovery</span>
+            </div>
+          </div>
+          <span class="sg-story__toggle">▾</span>
+        </div>
+        <div class="sg-story__body">
+          <div class="sg-story__divider"></div>
+          <div class="sg-story__text">
+            <p>I'm a CPA with a maths background. When I started playing poker in my early thirties, I actually was winning. I studied relentlessly — hand ranges, pot odds, game theory. For three years I made a consistent side income.</p>
+            <p>The problem was that I started to believe I was immune to variance. That my edge was bigger than it was. <span class="highlight">I moved up stakes before I was ready. I got destroyed and couldn't accept it.</span></p>
+            <p>I started playing bad games — sports books, casino table games, anything with action. I needed to be "in the game." The thinking ability that had made me a decent poker player was now being used to construct elaborate justifications for why each losing session was an anomaly.</p>
+            <div class="milestone">"At my worst I had $200,000 in debt and hadn't told my wife. I was borrowing from my retirement fund. I told myself I just needed one big score."</div>
+            <p>The intervention came from a colleague who noticed my work deteriorating. He'd had his own history with addiction and recognized the signs. He sat with me for two hours and didn't let me rationalize my way out of it.</p>
+            <p>Professional help was essential for me — specifically CBT with a therapist who specialised in gambling disorder. My brain had developed very specific thought patterns that required structured work to unwind.</p>
+            <p><span class="highlight">Four years on, my marriage survived. My debt is paid off.</span> I now volunteer for a gambling addiction helpline. The skills I have — being analytical, understanding numbers — I use them now to help others spot the lies they're telling themselves.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story 4: Alex, 22, Loot Boxes -->
+      <div class="sg-story" id="story4">
+        <div class="sg-story__header" onclick="toggleStory('story4')">
+          <div class="sg-story__avatar" style="background:linear-gradient(135deg,#16a34a,#22c55e);">A</div>
+          <div class="sg-story__meta">
+            <div class="sg-story__name">Alex, 22</div>
+            <div class="sg-story__teaser">"I grew up thinking loot boxes were just gaming. By 19 I was on real money apps."</div>
+            <div class="sg-story__tags">
+              <span class="sg-story__tag">Mobile Gaming</span>
+              <span class="sg-story__tag">Loot Boxes</span>
+              <span class="sg-story__tag">Young Adult</span>
+              <span class="sg-story__tag">1 year clean</span>
+            </div>
+          </div>
+          <span class="sg-story__toggle">▾</span>
+        </div>
+        <div class="sg-story__body">
+          <div class="sg-story__divider"></div>
+          <div class="sg-story__text">
+            <p>I've been gaming since I was eight. It was always just entertainment — nothing serious. But by 15 or 16, most of the games I played had loot boxes. Card packs, skin crates, random drops. You spent real money and got something random. I didn't think of it as gambling. None of my friends did.</p>
+            <p><span class="highlight">Looking back, it was training me.</span> The dopamine hit of opening a pack. The "just one more" mentality. The feeling that I was "due" something good. All of it mapped directly onto real gambling psychology.</p>
+            <p>When I got to university and turned 18, the transition to real money apps felt completely natural. They even looked the same — spinning reels, flashy animations. I started with £10 here and there on mobile casino apps.</p>
+            <div class="milestone">"I failed my first year at university almost entirely because of gambling. I was up until 4am most nights, missing lectures, lying to my parents about why I needed money."</div>
+            <p>My mum found out when she looked at my bank statement while helping me sort out student finance. I was humiliated. But she didn't shout — she just said "let's fix this together."</p>
+            <p>I used BetBlocker on my phone and laptop. I also spoke to a counsellor through my university's student welfare service, which was free. The hardest part was explaining to my friends why I wasn't playing certain games anymore.</p>
+            <p><span class="highlight">I've been clean for just over a year.</span> I still play video games, but now I only play games that don't have loot boxes or pay-to-win mechanics. If you're young and this sounds familiar — please talk to someone. It escalates faster than you expect.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share block -->
+      <div class="sg-share-block">
+        <h2>💌 Share Your Story</h2>
+        <p>Recovery stories give hope to people who feel alone. If you'd like to share your experience anonymously, we'd be honoured to include it.</p>
+        <p>Email us at <a href="mailto:stories@reelprimer.com">stories@reelprimer.com</a> — your name and details will always be changed. Your words could be exactly what someone else needs to read.</p>
+      </div>
+
+      <!-- Need help -->
+      <div class="sg-need-help">
+        <p>Inspired by these stories but not sure how to start? Our support resources are free and confidential.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;">
+          <a href="chat.html" class="btn btn-primary btn-sm">💬 Talk to Support Bot</a>
+          <a href="resources.html" class="btn btn-ghost btn-sm">📚 View Resources</a>
+        </div>
+        <div style="font-size:12px;color:var(--color-text-muted);margin-bottom:6px;">Or call:</div>
+        <div class="sg-need-help__number">1-800-522-4700</div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:4px;">Free · Anonymous · 24/7</div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a></div>
+        <div class="footer-col"><h4>Navigate</h4><ul><li><a href="../start-here/">Start Here</a></li><li><a href="../library/">Library</a></li></ul></div>
+        <div class="footer-col"><h4>Responsible Gaming</h4><ul><li><a href="index.html" style="color:#e05245;">🛑 Stop Gambling</a></li><li><a href="resources.html">Get Help</a></li><li><a href="chat.html">Support Chat</a></li><li><a href="self-assessment.html">Self-Assessment</a></li></ul></div>
+      </div>
+      <p style="font-size:12px;color:var(--color-text-muted);text-align:center;margin:16px 0 8px;">Gambling involves risk. If you need help, visit our <a href="index.html" style="color:#e05245;">Stop Gambling page</a> or call 1-800-522-4700.</p>
+      <div class="footer-bottom"><span>&copy; 2026 ReelPrimer.</span><div><a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-service.html">Terms</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleStory(id) {
+      var el = document.getElementById(id);
+      el.classList.toggle('expanded');
+    }
+    (function(){
+      var t=document.getElementById('nav-toggle'),n=document.getElementById('main-nav');
+      if(t&&n)t.addEventListener('click',function(){n.classList.toggle('is-open');t.setAttribute('aria-expanded',n.classList.contains('is-open'))});
+      var h=document.getElementById('site-header');
+      if(h)window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+    })();
+  </script>
+  <script>var AUTH_BASE = '../';</script>
+  <script src="../auth.js"></script>
+</body>
+</html>

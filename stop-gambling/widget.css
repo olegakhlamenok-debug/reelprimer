@@ -1,0 +1,150 @@
+/* ========================================
+   ReelPrimer — Stop Gambling Widget
+   Floating button + footer banner
+   ======================================== */
+
+@keyframes sg-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.6), 0 4px 20px rgba(192, 57, 43, 0.4); }
+  50%       { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0), 0 4px 24px rgba(192, 57, 43, 0.6); }
+}
+
+/* ---- Floating Action Button ---- */
+.sg-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: sg-pulse 2.5s ease-in-out infinite;
+  transition: width 0.2s ease, height 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  flex-direction: column;
+  gap: 1px;
+}
+.sg-fab:hover {
+  width: 60px;
+  height: 60px;
+  transform: translateY(-2px);
+  background: #e04a3a;
+}
+.sg-fab__icon {
+  font-size: 18px;
+  line-height: 1;
+}
+.sg-fab__label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+/* ---- Footer Warning Banner ---- */
+.sg-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: #c0392b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 9998;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.sg-banner.sg-banner--hidden {
+  display: none;
+}
+.sg-banner__text {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  flex: 1;
+}
+.sg-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.sg-banner__btn {
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.7);
+  background: transparent;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.sg-banner__btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #fff;
+}
+.sg-banner__close {
+  color: rgba(255,255,255,0.8);
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.sg-banner__close:hover {
+  color: #fff;
+}
+
+/* Push body up so banner doesn't cover content */
+body.sg-banner-visible {
+  padding-bottom: 44px;
+}
+
+/* --- Mobile --- */
+@media (max-width: 600px) {
+  .sg-fab {
+    width: 48px;
+    height: 48px;
+    bottom: 56px; /* above banner */
+    right: 16px;
+    font-size: 10px;
+  }
+  .sg-fab:hover {
+    width: 52px;
+    height: 52px;
+  }
+  .sg-fab__icon {
+    font-size: 16px;
+  }
+  .sg-banner {
+    height: 48px;
+    padding: 0 12px;
+  }
+  .sg-banner__text {
+    font-size: 11px;
+  }
+}
+@media (max-width: 400px) {
+  .sg-banner__text {
+    display: none;
+  }
+}

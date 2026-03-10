@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free gambling help resources: crisis helplines, self-exclusion tools, and support organizations worldwide.">
+  <title>Help Resources — Stop Gambling | ReelPrimer</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="widget.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .sg-res-page { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+    .sg-crisis-box {
+      background: rgba(192,57,43,0.08);
+      border: 2px solid rgba(192,57,43,0.4);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 48px;
+    }
+    .sg-crisis-box h2 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #e05245;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sg-crisis-list {
+      display: grid;
+      gap: 14px;
+      list-style: none;
+    }
+    .sg-crisis-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(192,57,43,0.2);
+      border-radius: var(--radius-sm);
+    }
+    .sg-crisis-item__info { flex: 1; }
+    .sg-crisis-item__name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-text-bright);
+      font-size: 0.95rem;
+    }
+    .sg-crisis-item__number {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #e05245;
+      font-family: var(--font-heading);
+    }
+    .sg-crisis-item__meta { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 2px; }
+    .btn-visit {
+      display: inline-block;
+      padding: 7px 16px;
+      border: 1.5px solid rgba(192,57,43,0.5);
+      border-radius: var(--radius-sm);
+      color: #e05245;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-visit:hover { background: rgba(192,57,43,0.12); border-color: #e05245; }
+
+    /* Section headings */
+    .sg-res-section { margin-bottom: 48px; }
+    .sg-res-section h2 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-text-bright);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    /* Resource cards */
+    .sg-res-cards {
+      display: grid;
+      gap: 14px;
+    }
+    .sg-res-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 20px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s;
+    }
+    .sg-res-card:hover { border-color: rgba(192,57,43,0.3); }
+    .sg-res-card__body { flex: 1; min-width: 180px; }
+    .sg-res-card__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-text-bright);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sg-res-card__desc { font-size: 0.87rem; color: var(--color-text-secondary); line-height: 1.5; }
+    .sg-res-card__url { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 3px; }
+
+    /* Need Help block */
+    .sg-need-help {
+      background: rgba(192,57,43,0.08);
+      border: 1px solid rgba(192,57,43,0.25);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      text-align: center;
+      margin-top: 48px;
+    }
+    .sg-need-help h3 { font-family: var(--font-heading); font-weight: 700; color: var(--color-text-bright); margin-bottom: 8px; }
+    .sg-need-help p { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+    .sg-need-help__number { font-size: 1.8rem; font-weight: 800; color: #e05245; font-family: var(--font-heading); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a>
+      <form class="header-search" role="search" action="../library/" method="get">
+        <input type="search" name="q" class="search-input" placeholder="Search..." aria-label="Search site">
+      </form>
+      <nav class="nav" id="main-nav">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../start-here/">Start Here</a></li>
+          <li><a href="../learning-paths/">Learning Paths</a></li>
+          <li><a href="../library/">Library</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" style="color:#e05245;font-weight:700;font-size:0.85rem;margin-right:8px;">🛑 Help</a>
+        <a href="../login.html" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="../register.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="breadcrumbs">
+          <a href="../">Home</a><span class="sep">/</span>
+          <a href="index.html">Stop Gambling</a><span class="sep">/</span>
+          <span>Resources</span>
+        </div>
+        <h1>Help Resources</h1>
+        <p class="page-hero-desc">Helplines, self-exclusion tools, and support organizations worldwide</p>
+      </div>
+    </section>
+
+    <div class="sg-res-page">
+
+      <!-- Crisis Support -->
+      <div class="sg-crisis-box">
+        <h2>🆘 Crisis Support — Available Now</h2>
+        <ul class="sg-crisis-list">
+          <li class="sg-crisis-item">
+            <div class="sg-crisis-item__info">
+              <div class="sg-crisis-item__name">NCPG National Helpline</div>
+              <div class="sg-crisis-item__number">1-800-522-4700</div>
+              <div class="sg-crisis-item__meta">USA · 24/7 · Free · Confidential</div>
+            </div>
+            <a href="https://www.ncpgambling.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </li>
+          <li class="sg-crisis-item">
+            <div class="sg-crisis-item__info">
+              <div class="sg-crisis-item__name">GamCare Helpline</div>
+              <div class="sg-crisis-item__number">0808 8020 133</div>
+              <div class="sg-crisis-item__meta">UK · 24/7 · Free · Live chat available</div>
+            </div>
+            <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </li>
+          <li class="sg-crisis-item">
+            <div class="sg-crisis-item__info">
+              <div class="sg-crisis-item__name">Gambling Therapy</div>
+              <div class="sg-crisis-item__number">gamblingtherapy.org</div>
+              <div class="sg-crisis-item__meta">International · Online chat &amp; forum · Free</div>
+            </div>
+            <a href="https://www.gamblingtherapy.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </li>
+          <li class="sg-crisis-item">
+            <div class="sg-crisis-item__info">
+              <div class="sg-crisis-item__name">Lifeline</div>
+              <div class="sg-crisis-item__number">13 11 14</div>
+              <div class="sg-crisis-item__meta">Australia · 24/7</div>
+            </div>
+            <a href="https://www.lifeline.org.au" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </li>
+          <li class="sg-crisis-item">
+            <div class="sg-crisis-item__info">
+              <div class="sg-crisis-item__name">Spieler-Hilfe</div>
+              <div class="sg-crisis-item__number">0800 1 372 700</div>
+              <div class="sg-crisis-item__meta">Germany · Free · 24/7</div>
+            </div>
+            <a href="https://www.spieler-hilfe.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Self-Exclusion Tools -->
+      <div class="sg-res-section">
+        <h2>🔒 Self-Exclusion Tools</h2>
+        <div class="sg-res-cards">
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🇬🇧 GAMSTOP</div>
+              <div class="sg-res-card__desc">UK multi-operator self-exclusion scheme. Register once to block yourself from all licensed UK gambling sites for 6 months, 1 year, or 5 years. Free and immediate.</div>
+              <div class="sg-res-card__url">gamstop.co.uk</div>
+            </div>
+            <a href="https://www.gamstop.co.uk" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🌍 BetBlocker</div>
+              <div class="sg-res-card__desc">Free software that blocks access to over 71,000 gambling websites on your device. Available for Windows, Mac, iOS, and Android. No registration required.</div>
+              <div class="sg-res-card__url">betblocker.org</div>
+            </div>
+            <a href="https://betblocker.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🏦 Bank Gambling Blocks</div>
+              <div class="sg-res-card__desc">Many banks now offer gambling transaction blocks directly in their apps. Barclays, HSBC, Monzo, Starling, Chase, and others let you block gambling payments in seconds — no calls needed.</div>
+            </div>
+            <span style="font-size:0.85rem;color:var(--color-text-muted);align-self:center;">Check your banking app</span>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🎰 Casino Self-Exclusion</div>
+              <div class="sg-res-card__desc">Most licensed online casinos are required to offer self-exclusion. Go to Account Settings → Responsible Gambling → Self-Exclusion. You can set time limits, deposit limits, or a permanent ban.</div>
+            </div>
+            <span style="font-size:0.85rem;color:var(--color-text-muted);align-self:center;">Check casino settings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support Organizations -->
+      <div class="sg-res-section">
+        <h2>🤝 Support Organizations</h2>
+        <div class="sg-res-cards">
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🌐 Gamblers Anonymous</div>
+              <div class="sg-res-card__desc">Peer support fellowship based on the 12-step program. Free meetings in person and online worldwide. No fees, no therapy — just people who understand because they've been there.</div>
+              <div class="sg-res-card__url">gamblersanonymous.org</div>
+            </div>
+            <a href="https://www.gamblersanonymous.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🇬🇧 GamCare</div>
+              <div class="sg-res-card__desc">UK's leading provider of information, advice, and support for problem gambling. Free counselling, online chat, helpline, and a forum. Also supports friends and family.</div>
+              <div class="sg-res-card__url">gamcare.org.uk</div>
+            </div>
+            <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🇬🇧 BeGambleAware</div>
+              <div class="sg-res-card__desc">Educational resource with self-assessment tools, spending trackers, and guides for staying in control. Part of the UK's National Gambling Treatment Service.</div>
+              <div class="sg-res-card__url">begambleaware.org</div>
+            </div>
+            <a href="https://www.begambleaware.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🇺🇸 NCPG — National Council on Problem Gambling</div>
+              <div class="sg-res-card__desc">US national resource hub with a helpline directory, treatment locator, and certified counsellor finder. Advocates for problem gamblers and their families.</div>
+              <div class="sg-res-card__url">ncpgambling.org</div>
+            </div>
+            <a href="https://www.ncpgambling.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">👨‍👩‍👧 Gam-Anon</div>
+              <div class="sg-res-card__desc">Support group for families and friends affected by someone else's gambling. Companion to Gamblers Anonymous — free meetings worldwide, both in-person and online.</div>
+              <div class="sg-res-card__url">gamanon.org</div>
+            </div>
+            <a href="https://gamanon.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+          <div class="sg-res-card">
+            <div class="sg-res-card__body">
+              <div class="sg-res-card__title">🔬 ICRG — International Centre for Responsible Gambling</div>
+              <div class="sg-res-card__desc">Research organization focused on the science of problem gambling. Publishes studies, treatment guidelines, and educational resources for professionals and the public.</div>
+              <div class="sg-res-card__url">icrg.org</div>
+            </div>
+            <a href="https://www.icrg.org" target="_blank" rel="noopener" class="btn-visit">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Need Help block -->
+      <div class="sg-need-help">
+        <h3>Not sure where to start?</h3>
+        <p>Talk to our support bot or take the anonymous self-assessment — both are free and private.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;">
+          <a href="chat.html" class="btn btn-primary btn-sm">💬 Support Chat</a>
+          <a href="self-assessment.html" class="btn btn-ghost btn-sm">📋 Self-Assessment</a>
+        </div>
+        <div style="font-size:12px;color:var(--color-text-muted);margin-bottom:8px;">Or call directly:</div>
+        <div class="sg-need-help__number">1-800-522-4700</div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:4px;">Free · Anonymous · 24/7</div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a></div>
+        <div class="footer-col"><h4>Navigate</h4><ul><li><a href="../start-here/">Start Here</a></li><li><a href="../library/">Library</a></li></ul></div>
+        <div class="footer-col"><h4>Responsible Gaming</h4><ul><li><a href="index.html" style="color:#e05245;">🛑 Stop Gambling</a></li><li><a href="self-assessment.html">Self-Assessment</a></li><li><a href="chat.html">Support Chat</a></li><li><a href="stories.html">Recovery Stories</a></li></ul></div>
+      </div>
+      <p style="font-size:12px;color:var(--color-text-muted);text-align:center;margin:16px 0 8px;">Gambling involves risk. If you need help, visit our <a href="index.html" style="color:#e05245;">Stop Gambling page</a> or call 1-800-522-4700.</p>
+      <div class="footer-bottom"><span>&copy; 2026 ReelPrimer.</span><div><a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-service.html">Terms</a></div></div>
+    </div>
+    <div style="text-align:center;padding:10px;background:rgba(192,57,43,0.05);border-top:1px solid rgba(192,57,43,0.1);font-size:11px;color:var(--color-text-muted);">
+      This information is for educational purposes only and does not constitute medical, psychological, or legal advice.
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var t=document.getElementById('nav-toggle'),n=document.getElementById('main-nav');
+      if(t&&n)t.addEventListener('click',function(){n.classList.toggle('is-open');t.setAttribute('aria-expanded',n.classList.contains('is-open'))});
+      var h=document.getElementById('site-header');
+      if(h)window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+    })();
+  </script>
+  <script>var AUTH_BASE = '../';</script>
+  <script src="../auth.js"></script>
+</body>
+</html>

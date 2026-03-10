@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free anonymous support chat for problem gambling. Talk to our support bot 24/7 — no registration, no data saved.">
+  <title>Support Chat — Stop Gambling | ReelPrimer</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="widget.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .sg-chat-page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    /* Chat window */
+    .sg-chat-window {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 540px;
+    }
+    .sg-chat-topbar {
+      background: var(--color-surface);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+    .sg-chat-topbar__avatar {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #c0392b, #e74c3c);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .sg-chat-topbar__name {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-bright);
+    }
+    .sg-chat-topbar__status {
+      font-size: 11px;
+      color: #34d399;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .sg-chat-topbar__status::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: #34d399;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    /* Messages area */
+    .sg-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+    .sg-chat-messages::-webkit-scrollbar { width: 4px; }
+    .sg-chat-messages::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 2px; }
+    /* Message bubbles */
+    .sg-msg {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      max-width: 85%;
+      animation: fadeInUp 0.25s ease;
+    }
+    .sg-msg--bot { align-self: flex-start; }
+    .sg-msg--user { align-self: flex-end; flex-direction: row-reverse; }
+    .sg-msg__bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .sg-msg--bot .sg-msg__bubble {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      border-bottom-left-radius: 4px;
+    }
+    .sg-msg--user .sg-msg__bubble {
+      background: #c0392b;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .sg-msg__bubble a { color: #e05245; text-decoration: underline; }
+    .sg-msg--user .sg-msg__bubble a { color: rgba(255,255,255,0.85); }
+    /* Quick buttons */
+    .sg-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px 0 8px;
+      animation: fadeInUp 0.3s ease;
+    }
+    .sg-quick-btn {
+      background: transparent;
+      border: 1.5px solid var(--color-border-strong);
+      color: var(--color-text-secondary);
+      border-radius: var(--radius-full);
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .sg-quick-btn:hover {
+      border-color: rgba(192,57,43,0.5);
+      color: var(--color-text-bright);
+      background: rgba(192,57,43,0.08);
+    }
+    /* Input area */
+    .sg-chat-input {
+      border-top: 1px solid var(--color-border);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      background: var(--color-bg-card-solid);
+      flex-shrink: 0;
+    }
+    .sg-chat-input__field {
+      flex: 1;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-full);
+      padding: 10px 18px;
+      color: var(--color-text);
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .sg-chat-input__field:focus { border-color: rgba(192,57,43,0.5); }
+    .sg-chat-input__field::placeholder { color: var(--color-text-muted); }
+    .sg-chat-input__send {
+      background: #c0392b;
+      border: none;
+      border-radius: 50%;
+      width: 42px; height: 42px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .sg-chat-input__send:hover { background: #e04a3a; transform: scale(1.05); }
+    /* Disclaimer */
+    .sg-chat-disclaimer {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a>
+      <form class="header-search" role="search" action="../library/" method="get">
+        <input type="search" name="q" class="search-input" placeholder="Search..." aria-label="Search site">
+      </form>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../start-here/">Start Here</a></li>
+          <li><a href="../learning-paths/">Learning Paths</a></li>
+          <li><a href="../library/">Library</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" style="color:#e05245;font-weight:700;font-size:0.85rem;margin-right:8px;">🛑 Help</a>
+        <a href="../login.html" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="../register.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="breadcrumbs">
+          <a href="../">Home</a><span class="sep">/</span>
+          <a href="index.html">Stop Gambling</a><span class="sep">/</span>
+          <span>Support Chat</span>
+        </div>
+        <h1>Support Chat</h1>
+        <p class="page-hero-desc">Private · Anonymous · No data saved · Available 24/7</p>
+      </div>
+    </section>
+
+    <div class="sg-chat-page">
+      <div class="sg-chat-window">
+        <div class="sg-chat-topbar">
+          <div class="sg-chat-topbar__avatar">🤝</div>
+          <div>
+            <div class="sg-chat-topbar__name">Support Bot</div>
+            <div class="sg-chat-topbar__status">Online 24/7</div>
+          </div>
+        </div>
+        <div class="sg-chat-messages" id="chatMessages"></div>
+        <div class="sg-chat-input">
+          <input type="text" class="sg-chat-input__field" id="chatInput" placeholder="Type a message..." autocomplete="off" maxlength="400">
+          <button class="sg-chat-input__send" id="chatSend" aria-label="Send">➤</button>
+        </div>
+      </div>
+      <div class="sg-chat-disclaimer">
+        This is an automated support assistant. It is not a substitute for professional help.
+        In a crisis, please call emergency services (911) or the Gambling Helpline: <strong style="color:#e05245;">1-800-522-4700</strong>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a></div>
+        <div class="footer-col"><h4>Navigate</h4><ul><li><a href="../start-here/">Start Here</a></li><li><a href="../library/">Library</a></li></ul></div>
+        <div class="footer-col"><h4>Responsible Gaming</h4><ul><li><a href="index.html" style="color:#e05245;">🛑 Stop Gambling</a></li><li><a href="resources.html">Get Help</a></li><li><a href="self-assessment.html">Self-Assessment</a></li></ul></div>
+      </div>
+      <p style="font-size:12px;color:var(--color-text-muted);text-align:center;margin:16px 0 8px;">Gambling involves risk. If you need help, call 1-800-522-4700.</p>
+      <div class="footer-bottom"><span>&copy; 2026 ReelPrimer.</span><div><a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-service.html">Terms</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var msgs = document.getElementById('chatMessages');
+    var input = document.getElementById('chatInput');
+    var sendBtn = document.getElementById('chatSend');
+
+    function addMsg(text, type) {
+      var div = document.createElement('div');
+      div.className = 'sg-msg sg-msg--' + type;
+      var bubble = document.createElement('div');
+      bubble.className = 'sg-msg__bubble';
+      bubble.innerHTML = text;
+      div.appendChild(bubble);
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      return div;
+    }
+
+    function addQuickBtns(buttons) {
+      var wrap = document.createElement('div');
+      wrap.className = 'sg-quick-btns';
+      buttons.forEach(function(b) {
+        var btn = document.createElement('button');
+        btn.className = 'sg-quick-btn';
+        btn.textContent = b.label;
+        btn.addEventListener('click', function() {
+          wrap.remove();
+          addMsg(b.label, 'user');
+          setTimeout(function(){ respond(b.key); }, 400);
+        });
+        wrap.appendChild(btn);
+      });
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    var responses = {
+      help: "If you need immediate support:<br><br>📞 <strong>NCPG Helpline: <a href='tel:18005224700'>1-800-522-4700</a></strong> (24/7, free, confidential)<br>💬 <strong>GamCare Live Chat:</strong> <a href='https://www.gamcare.org.uk' target='_blank'>gamcare.org.uk</a> (24/7)<br>🌍 <strong>Gambling Therapy:</strong> <a href='https://www.gamblingtherapy.org' target='_blank'>gamblingtherapy.org</a> (international)<br><br>You're not alone. Reaching out is a sign of strength. 💪",
+      problem: "That takes real courage to acknowledge. Here are some signs of problem gambling:<br><br>• Spending more than you can afford<br>• Chasing losses repeatedly<br>• Hiding gambling from others<br>• Feeling anxious when not gambling<br><br>I recommend taking our 3-minute self-assessment — it's completely anonymous and stays on your device.<br><br><a href='self-assessment.html'>📋 Take the Test →</a>",
+      family: "When someone you care about is struggling with gambling, it affects the whole family. Remember:<br><br>• You are <strong>not</strong> responsible for their addiction<br>• You can't force them to stop — but you can support them<br>• Don't lend money for gambling<br>• Take care of your own wellbeing too<br><br>Support groups for families exist. Check our resources for Gam-Anon and GamCare family support.<br><br><a href='resources.html'>📚 View Resources →</a>",
+      assessment: "Great decision. Our test is based on the internationally validated PGSI method. It takes about 3 minutes, it's completely anonymous, and your data never leaves your browser.<br><br><a href='self-assessment.html'>📋 Start the Test →</a>",
+      control: "Here are proven strategies for staying in control:<br><br>1. Set a money limit <strong>before</strong> you start<br>2. Set a time limit and use a timer<br>3. Never gamble on credit<br>4. Don't gamble when you're upset or stressed<br>5. Use self-exclusion tools (<a href='https://gamstop.co.uk' target='_blank'>GAMSTOP</a>, <a href='https://betblocker.org' target='_blank'>BetBlocker</a>)<br>6. Take regular breaks<br><br>If you find yourself breaking these limits regularly, that's a signal to seek support.",
+      crisis: "If you are in crisis right now:<br><br>🆘 <strong>Emergency services: 911</strong><br>📞 <strong>Suicide Prevention Lifeline: 988</strong><br>💬 <strong>Crisis Text Line: text HOME to 741741</strong><br>📞 <strong>Gambling Helpline: <a href='tel:18005224700'>1-800-522-4700</a></strong><br><br>Please reach out. You don't have to go through this alone.",
+      fallback: "Thank you for sharing. Every situation is unique, and I want to make sure you get the right support. Our helpline is available 24/7: <strong><a href='tel:18005224700'>1-800-522-4700</a></strong> (free &amp; confidential).<br><br>You can also take the self-assessment or browse our resources for more options."
+    };
+
+    var quickButtons = [
+      { label: '🆘 I need help right now',             key: 'help' },
+      { label: '🤔 I think I have a problem',          key: 'problem' },
+      { label: '👨‍👩‍👧 Someone I care about is gambling', key: 'family' },
+      { label: '📋 I want to take the self-assessment', key: 'assessment' },
+      { label: '💡 Tips for staying in control',        key: 'control' }
+    ];
+
+    function respond(key) {
+      var text = responses[key] || responses.fallback;
+      addMsg(text, 'bot');
+      if (key === 'fallback') {
+        setTimeout(function(){ addQuickBtns(quickButtons); }, 500);
+      }
+    }
+
+    function detectIntent(text) {
+      var t = text.toLowerCase();
+      if (/\b(help|urgent|crisis|suicid|end it|end my life|kill myself)\b/.test(t)) return 'crisis';
+      if (/\b(problem|addict|can'?t stop|out of control|obsess)\b/.test(t)) return 'problem';
+      if (/\b(family|friend|husband|wife|partner|parent|child|mom|dad|son|daughter|brother|sister)\b/.test(t)) return 'family';
+      if (/\b(test|assessment|check|quiz|diagnos)\b/.test(t)) return 'assessment';
+      if (/\b(limit|control|tip|manage|block|stop|quit|cut back)\b/.test(t)) return 'control';
+      if (/\b(help|support|resource|hotline|helpline|number)\b/.test(t)) return 'help';
+      return 'fallback';
+    }
+
+    function handleSend() {
+      var val = input.value.trim();
+      if (!val) return;
+      addMsg(val, 'user');
+      input.value = '';
+      setTimeout(function(){ respond(detectIntent(val)); }, 500);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter') handleSend(); });
+
+    // Opening message
+    setTimeout(function(){
+      addMsg("Hi! I'm the ReelPrimer support bot. I'm here to help you find the right resources. Tell me what's on your mind, or choose a topic below:", 'bot');
+      setTimeout(function(){ addQuickBtns(quickButtons); }, 400);
+    }, 500);
+
+    // Nav
+    var t=document.getElementById('nav-toggle'),n=document.getElementById('main-nav');
+    if(t&&n)t.addEventListener('click',function(){n.classList.toggle('is-open');t.setAttribute('aria-expanded',n.classList.contains('is-open'))});
+    var h=document.getElementById('site-header');
+    if(h)window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+  })();
+  </script>
+  <script>var AUTH_BASE = '../';</script>
+  <script src="../auth.js"></script>
+</body>
+</html>

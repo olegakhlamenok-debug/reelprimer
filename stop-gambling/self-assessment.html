@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anonymous 3-minute gambling self-assessment based on the PGSI (Problem Gambling Severity Index). Your answers stay on your device.">
+  <title>Self-Assessment — Stop Gambling | ReelPrimer</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="widget.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .sg-test-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .sg-test-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .sg-test-header h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: var(--color-text-bright);
+      margin-bottom: 12px;
+    }
+    .sg-test-header p {
+      color: var(--color-text-secondary);
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    /* Progress bar */
+    .sg-progress {
+      margin-bottom: 36px;
+    }
+    .sg-progress__label {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .sg-progress__track {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .sg-progress__fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c0392b, #e05245);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+    /* Question card */
+    .sg-question {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px 28px;
+      display: none;
+    }
+    .sg-question.active { display: block; }
+    .sg-question h2 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-text-bright);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    /* Answer options */
+    .sg-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .sg-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--color-bg-card-solid);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 0.95rem;
+      color: var(--color-text);
+    }
+    .sg-option:hover { border-color: rgba(192,57,43,0.4); background: var(--color-bg-card-hover); }
+    .sg-option.selected { border-color: #c0392b; background: rgba(192,57,43,0.1); color: var(--color-text-bright); }
+    .sg-option__radio {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--color-border-strong);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .sg-option.selected .sg-option__radio {
+      border-color: #c0392b;
+      background: #c0392b;
+    }
+    .sg-option.selected .sg-option__radio::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    /* Nav buttons */
+    .sg-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .sg-btn {
+      padding: 10px 24px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .sg-btn--back {
+      background: transparent;
+      border: 1.5px solid var(--color-border-strong);
+      color: var(--color-text-secondary);
+    }
+    .sg-btn--back:hover { border-color: var(--color-text-secondary); color: var(--color-text-bright); }
+    .sg-btn--next {
+      background: #c0392b;
+      color: #fff;
+      margin-left: auto;
+    }
+    .sg-btn--next:hover { background: #e04a3a; transform: translateY(-1px); }
+    .sg-btn--next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    /* Results */
+    .sg-result {
+      display: none;
+      text-align: center;
+      animation: fadeInUp 0.5s ease;
+    }
+    .sg-result.active { display: block; }
+    .sg-result__badge {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .sg-result__badge--green  { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+    .sg-result__badge--yellow { background: rgba(251,191,36,0.15);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .sg-result__badge--orange { background: rgba(251,146,60,0.15);  color: #fb923c; border: 1px solid rgba(251,146,60,0.3); }
+    .sg-result__badge--red    { background: rgba(192,57,43,0.15);   color: #e05245; border: 1px solid rgba(192,57,43,0.3); }
+    .sg-result__score {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--color-text-bright);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .sg-result__score-label { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 24px; }
+    .sg-result__title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text-bright);
+      margin-bottom: 14px;
+    }
+    .sg-result__text {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+      max-width: 520px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+    }
+    .sg-result__helpline {
+      background: rgba(192,57,43,0.12);
+      border: 1px solid rgba(192,57,43,0.3);
+      border-radius: var(--radius);
+      padding: 20px 32px;
+      margin: 24px 0;
+      display: none;
+    }
+    .sg-result__helpline .number { font-size: 1.8rem; font-weight: 800; color: #fff; font-family: var(--font-heading); }
+    .sg-result__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .sg-result__actions a, .sg-result__actions button {
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-heading);
+    }
+    .btn-sg-primary {
+      background: #c0392b;
+      color: #fff;
+      border: none;
+    }
+    .btn-sg-primary:hover { background: #e04a3a; }
+    .btn-sg-outline {
+      background: transparent;
+      color: var(--color-text-secondary);
+      border: 1.5px solid var(--color-border-strong);
+    }
+    .btn-sg-outline:hover { border-color: var(--color-text-secondary); color: var(--color-text-bright); }
+    .sg-disclaimer {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a>
+      <form class="header-search" role="search" action="../library/" method="get">
+        <input type="search" name="q" class="search-input" placeholder="Search..." aria-label="Search site">
+      </form>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../start-here/">Start Here</a></li>
+          <li><a href="../learning-paths/">Learning Paths</a></li>
+          <li><a href="../library/">Library</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" style="color:#e05245;font-weight:700;font-size:0.85rem;margin-right:8px;">🛑 Help</a>
+        <a href="../login.html" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="../register.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="breadcrumbs">
+          <a href="../">Home</a><span class="sep">/</span>
+          <a href="index.html">Stop Gambling</a><span class="sep">/</span>
+          <span>Self-Assessment</span>
+        </div>
+        <h1>Gambling Self-Assessment</h1>
+        <p class="page-hero-desc">Anonymous · 3 minutes · Results stay on your device</p>
+      </div>
+    </section>
+
+    <div class="sg-test-wrap">
+      <div class="sg-test-header">
+        <p>This test is based on the <strong style="color:var(--color-text-bright)">Problem Gambling Severity Index (PGSI)</strong> — an internationally validated screening tool. Your answers are never sent to any server.</p>
+      </div>
+
+      <div id="quiz">
+        <!-- Progress bar -->
+        <div class="sg-progress" id="progressWrap">
+          <div class="sg-progress__label">
+            <span id="progressLabel">Question 1 of 9</span>
+            <span id="progressPct">11%</span>
+          </div>
+          <div class="sg-progress__track">
+            <div class="sg-progress__fill" id="progressFill" style="width:11%"></div>
+          </div>
+        </div>
+
+        <!-- Questions -->
+        <div class="sg-question active" data-q="0">
+          <h2>Have you bet more than you could really afford to lose?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn0" disabled>Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn0" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="1">
+          <h2>Have you needed to gamble with larger amounts of money to get the same feeling of excitement?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn1">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn1" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="2">
+          <h2>When you gambled, did you go back another day to try to win back the money you lost?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn2">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn2" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="3">
+          <h2>Have you borrowed money or sold anything to get money to gamble?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn3">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn3" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="4">
+          <h2>Have you felt that you might have a problem with gambling?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn4">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn4" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="5">
+          <h2>Has gambling caused you any health problems, including stress or anxiety?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn5">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn5" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="6">
+          <h2>Have people criticized your betting or told you that you had a gambling problem?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn6">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn6" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="7">
+          <h2>Has your gambling caused any financial problems for you or your household?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn7">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn7" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="sg-question" data-q="8">
+          <h2>Have you felt guilty about the way you gamble or what happens when you gamble?</h2>
+          <div class="sg-options">
+            <div class="sg-option" data-val="0"><div class="sg-option__radio"></div>Never</div>
+            <div class="sg-option" data-val="1"><div class="sg-option__radio"></div>Sometimes</div>
+            <div class="sg-option" data-val="2"><div class="sg-option__radio"></div>Most of the time</div>
+            <div class="sg-option" data-val="3"><div class="sg-option__radio"></div>Almost always</div>
+          </div>
+          <div class="sg-nav">
+            <button class="sg-btn sg-btn--back" id="backBtn8">Back</button>
+            <button class="sg-btn sg-btn--next" id="nextBtn8" disabled>See Results →</button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultWrap" class="sg-result">
+          <div id="resultBadge" class="sg-result__badge"></div>
+          <div id="resultScore" class="sg-result__score"></div>
+          <div class="sg-result__score-label">out of 27 points</div>
+          <h2 id="resultTitle" class="sg-result__title"></h2>
+          <p id="resultText" class="sg-result__text"></p>
+          <div id="resultHelpline" class="sg-result__helpline">
+            <div style="font-size:12px;color:#e05245;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">24/7 FREE HELPLINE</div>
+            <div class="number">1-800-522-4700</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;">Free · Anonymous · Confidential</div>
+          </div>
+          <div id="resultLinks"></div>
+          <div class="sg-result__actions">
+            <button class="sg-btn--back sg-btn btn-sg-outline" onclick="retakeTest()">↺ Retake Test</button>
+            <a href="resources.html" class="btn-sg-primary sg-btn">Get Help Now</a>
+            <a href="index.html" class="btn-sg-outline sg-btn">← Stop Gambling</a>
+          </div>
+          <div class="sg-disclaimer">
+            This test is not a clinical diagnosis. The PGSI is a validated screening tool used as an initial indicator only. For a professional evaluation, please contact a qualified mental health specialist or call the helpline above.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="../" class="logo"><img src="../images/logo.png" alt="ReelPrimer" class="logo-img"></a></div>
+        <div class="footer-col"><h4>Navigate</h4><ul><li><a href="../start-here/">Start Here</a></li><li><a href="../library/">Library</a></li></ul></div>
+        <div class="footer-col"><h4>Responsible Gaming</h4><ul><li><a href="index.html" style="color:#e05245;">🛑 Stop Gambling</a></li><li><a href="resources.html">Get Help</a></li><li><a href="chat.html">Support Chat</a></li></ul></div>
+      </div>
+      <p style="font-size:12px;color:var(--color-text-muted);text-align:center;margin:16px 0 8px;">Gambling involves risk. If you need help, call 1-800-522-4700.</p>
+      <div class="footer-bottom"><span>&copy; 2026 ReelPrimer.</span><div><a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-service.html">Terms</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var answers = new Array(9).fill(null);
+    var current = 0;
+    var total = 9;
+
+    function updateProgress(q) {
+      var pct = Math.round(((q) / total) * 100);
+      if (pct === 0) pct = 11;
+      document.getElementById('progressLabel').textContent = 'Question ' + (q + 1) + ' of ' + total;
+      document.getElementById('progressPct').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function showQuestion(idx) {
+      document.querySelectorAll('.sg-question').forEach(function(el){ el.classList.remove('active'); });
+      document.getElementById('resultWrap').classList.remove('active');
+      document.getElementById('progressWrap').style.display = 'block';
+      var q = document.querySelector('[data-q="' + idx + '"]');
+      if (q) {
+        q.classList.add('active');
+        updateProgress(idx);
+        // Re-apply selected state
+        if (answers[idx] !== null) {
+          q.querySelectorAll('.sg-option').forEach(function(opt){
+            opt.classList.toggle('selected', parseInt(opt.dataset.val) === answers[idx]);
+          });
+          q.querySelector('#nextBtn' + idx).disabled = false;
+        }
+      }
+      current = idx;
+    }
+
+    function showResults() {
+      document.querySelectorAll('.sg-question').forEach(function(el){ el.classList.remove('active'); });
+      document.getElementById('progressWrap').style.display = 'none';
+      var score = answers.reduce(function(a, b){ return a + (b || 0); }, 0);
+      var result = document.getElementById('resultWrap');
+      result.classList.add('active');
+
+      document.getElementById('resultScore').textContent = score;
+
+      var badge, title, text, showHelpline = false, linksHTML = '';
+      if (score === 0) {
+        badge = ['No Risk', 'green'];
+        title = 'No signs of problem gambling';
+        text = "Your answers don't indicate any gambling problems. Continue to play responsibly and set limits before you start. Keep using our bankroll tools to stay in control.";
+        linksHTML = '<p style="margin-top:16px;"><a href="../bankroll-self-control/" style="color:#e05245;">→ Bankroll &amp; Self-control tips</a></p>';
+      } else if (score <= 4) {
+        badge = ['Low Risk', 'yellow'];
+        title = 'Some risky behaviour detected';
+        text = "You show some signs of risky gambling behaviour. Consider setting stricter time and money limits before each session. Our bankroll section has practical strategies.";
+        linksHTML = '<p style="margin-top:16px;"><a href="../bankroll-self-control/" style="color:#e05245;">→ Bankroll &amp; Self-control tips</a> &nbsp; <a href="resources.html" style="color:#e05245;">→ Resources</a></p>';
+      } else if (score <= 7) {
+        badge = ['Moderate Risk', 'orange'];
+        title = 'Your gambling may be causing harm';
+        text = "Your gambling behaviour may be causing some harm to you or those around you. We recommend using self-exclusion and self-control tools and speaking with a professional if needed. You don't have to deal with this alone.";
+        linksHTML = '<p style="margin-top:16px;"><a href="resources.html" style="color:#e05245;">→ Help Resources</a> &nbsp; <a href="chat.html" style="color:#e05245;">→ Support Chat</a></p>';
+      } else {
+        badge = ['Problem Gambling', 'red'];
+        title = 'Significant gambling-related harm';
+        text = "Your answers suggest significant gambling-related harm. Please reach out for professional support — it's free, confidential, and it works. Millions of people have recovered. You can too.";
+        showHelpline = true;
+        linksHTML = '<p style="margin-top:16px;"><a href="resources.html" style="color:#e05245;">→ All Resources</a> &nbsp; <a href="stories.html" style="color:#e05245;">→ Recovery Stories</a></p>';
+      }
+
+      var badgeEl = document.getElementById('resultBadge');
+      badgeEl.textContent = badge[0];
+      badgeEl.className = 'sg-result__badge sg-result__badge--' + badge[1];
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultText').textContent = text;
+      document.getElementById('resultHelpline').style.display = showHelpline ? 'block' : 'none';
+      document.getElementById('resultLinks').innerHTML = linksHTML;
+    }
+
+    // Wire up all questions
+    for (var i = 0; i < total; i++) {
+      (function(idx){
+        var q = document.querySelector('[data-q="' + idx + '"]');
+        // Options
+        q.querySelectorAll('.sg-option').forEach(function(opt){
+          opt.addEventListener('click', function(){
+            var val = parseInt(opt.dataset.val);
+            answers[idx] = val;
+            q.querySelectorAll('.sg-option').forEach(function(o){ o.classList.remove('selected'); });
+            opt.classList.add('selected');
+            var nextBtn = document.getElementById('nextBtn' + idx);
+            nextBtn.disabled = false;
+            // Auto-advance
+            if (idx < total - 1) {
+              setTimeout(function(){ nextBtn.click(); }, 300);
+            }
+          });
+        });
+        // Back
+        var backBtn = document.getElementById('backBtn' + idx);
+        if (backBtn) {
+          backBtn.addEventListener('click', function(){
+            if (idx > 0) showQuestion(idx - 1);
+          });
+          if (idx === 0) backBtn.disabled = true;
+        }
+        // Next
+        var nextBtn = document.getElementById('nextBtn' + idx);
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function(){
+            if (answers[idx] === null) return;
+            if (idx < total - 1) showQuestion(idx + 1);
+            else showResults();
+          });
+        }
+      })(i);
+    }
+
+    window.retakeTest = function() {
+      answers = new Array(9).fill(null);
+      document.querySelectorAll('.sg-option').forEach(function(o){ o.classList.remove('selected'); });
+      document.querySelectorAll('.sg-btn--next').forEach(function(b){ b.disabled = true; });
+      showQuestion(0);
+    };
+
+    // Nav toggle
+    var t=document.getElementById('nav-toggle'),n=document.getElementById('main-nav');
+    if(t&&n)t.addEventListener('click',function(){n.classList.toggle('is-open');t.setAttribute('aria-expanded',n.classList.contains('is-open'))});
+    var h=document.getElementById('site-header');
+    if(h)window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+  })();
+  </script>
+  <script>var AUTH_BASE = '../';</script>
+  <script src="../auth.js"></script>
+</body>
+</html>
